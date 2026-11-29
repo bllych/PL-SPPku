@@ -1,5 +1,15 @@
 @props(['payment'])
 
+@php
+    $isUnpaid = ($payment['bill_status'] ?? '') !== 'Lunas';
+    $isPending = ($payment['transaction_status'] ?? '') === 'Menunggu Verifikasi';
+    $proofUrl = !empty($payment['proof_image'])
+        ? (str_starts_with($payment['proof_image'], 'http') || str_starts_with($payment['proof_image'], 'images/')
+            ? asset($payment['proof_image'])
+            : asset('storage/' . ltrim($payment['proof_image'], '/')))
+        : null;
+@endphp
+
 <div class="flex min-h-[102px] items-center rounded-xl border border-gray-200 bg-white px-7 py-3 shadow-sm">
     <div class="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full bg-[#d9f4ff]">
         <svg class="h-8 w-8 text-[#38b8ed]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -36,16 +46,25 @@
     <div class="flex w-[140px] flex-col items-center gap-2">
         <x-status-badge :status="$payment['bill_status']" />
 
-        @if ($payment['proof_image'])
+        @if ($isUnpaid && !$isPending && !empty($payment['id']) && !empty($payment['student_id']))
             <a
-                href="{{ asset($payment['proof_image']) }}"
+                href="{{ route('students.payments.create', ['id' => $payment['student_id'], 'bill_id' => $payment['id']]) }}"
+                class="flex h-[34px] w-[140px] items-center justify-center rounded-lg bg-[#38b8ed] text-[14px] font-semibold text-white shadow-xs transition hover:bg-sky-500"
+            >
+                Bayar
+            </a>
+        @endif
+
+        @if ($proofUrl)
+            <a
+                href="{{ $proofUrl }}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex h-[34px] w-[140px] items-center justify-center rounded-lg border-2 border-[#38b8ed] text-[15px] font-semibold text-[#38b8ed] transition hover:bg-[#38b8ed] hover:text-white"
+                class="flex h-[34px] w-[140px] items-center justify-center rounded-lg border-2 border-[#38b8ed] text-[14px] font-semibold text-[#38b8ed] transition hover:bg-[#38b8ed] hover:text-white"
             >
                 Lihat bukti
             </a>
-        @else
+        @elseif (!$isUnpaid || $isPending)
             <span class="flex h-[34px] w-[140px] items-center justify-center rounded-lg border border-gray-200 text-center text-xs text-gray-400">
                 Belum ada bukti
             </span>
