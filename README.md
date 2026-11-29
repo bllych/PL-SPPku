@@ -106,6 +106,18 @@ Sebelum memulai, pastikan perangkat Anda telah terpasang:
 - [Composer](https://getcomposer.org/) (dapat diakses langsung via terminal Laragon)
 - [Node.js & NPM](https://nodejs.org/) (dapat diakses langsung via terminal Laragon)
 
+## Panduan Instalasi
+
+Ikuti langkah-langkah di bawah ini untuk mengkloning dan menjalankan repository **SPPku** di lingkungan lokal komputer Anda menggunakan Laragon.
+
+### Prasyarat
+
+Sebelum memulai, pastikan perangkat Anda telah terpasang:
+- [Laragon](https://laragon.org/) (dengan layanan Apache/Nginx & MySQL aktif)
+- [Git](https://git-scm.com/)
+- [Composer](https://getcomposer.org/) (dapat diakses langsung via terminal Laragon)
+- [Node.js & NPM](https://nodejs.org/) (dapat diakses langsung via terminal Laragon)
+
 ### Langkah-langkah
 
 1. **Jalankan Service Laragon**
@@ -160,19 +172,22 @@ Sebelum memulai, pastikan perangkat Anda telah terpasang:
    *(Atau gunakan perintah `php artisan serve`)*
 
 7. **Akses Aplikasi**
-   Buka browser Anda dan akses tautan `http://127.0.0.1:8000` atau `http://localhost:8000`. Tampilan utama SPPku siap digunakan!
+   Buka browser Anda dan akses tautan `http://127.0.0.1:8000` atau `http://localhost:8000`. Tampilan utama **SPPku** siap digunakan!
+
 ---
 
-## Panduan Penggunaan
+### Akun Login Demo (Hasil Seeder)
 
-1. **Akses Administrator (Staf Keuangan/Guru):**
-   - Login menggunakan akun Admin.
-   - Kelola data tarif SPP, kelola akun siswa, dan lihat riwayat pemasukan harian/bulanan.
-   - Gunakan fitur pengingat untuk menandai siswa yang memiliki tunggakan.
+Gunakan kredensial berikut untuk menguji aplikasi setelah menjalankan `php artisan migrate --seed`:
 
-2. **Akses Siswa / Orang Tua:**
-   - Login menggunakan NISN / Akun Siswa.
-   - Periksa rincian tagihan yang belum dibayar dan riwayat transaksi yang sudah lunas.
+| Role | Nama / Kelas | Email | Password |
+| :--- | :--- | :--- | :--- |
+| **Admin (Tata Usaha)** | Admin | `admin@ski.sch.id` | `password` |
+| **Siswa (Kelas 12)** | Alice Holly Kristy (`12 TKJ 1`) | `alice.002@ski.sch.id` | `password` |
+| **Siswa (Kelas 11)** | Britania Fisichella (`11 TKJ 2`) | `britania.004@ski.sch.id` | `password` |
+| **Siswa (Kelas 10)** | Billy (`10 BiD`) | `billy.005@ski.sch.id` | `password` |
+
+> **Catatan:** Seluruh akun siswa hasil seeder menggunakan pola email `namadepan.[001-005]@ski.sch.id` dengan password default `password`.
 
 ---
 
