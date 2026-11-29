@@ -101,9 +101,10 @@ Ikuti langkah-langkah di bawah ini untuk mengkloning dan menjalankan repository 
 ### Prasyarat
 
 Sebelum memulai, pastikan perangkat Anda telah terpasang:
-* [Laragon](https://laragon.org/) (dengan layanan Apache/Nginx & MySQL aktif)
-* [Git](https://git-scm.com/)
-* [Composer](https://getcomposer.org/) (dapat diakses langsung via terminal Laragon)
+- [Laragon](https://laragon.org/) (dengan layanan Apache/Nginx & MySQL aktif)
+- [Git](https://git-scm.com/)
+- [Composer](https://getcomposer.org/) (dapat diakses langsung via terminal Laragon)
+- [Node.js & NPM](https://nodejs.org/) (dapat diakses langsung via terminal Laragon)
 
 ### Langkah-langkah
 
@@ -114,16 +115,23 @@ Sebelum memulai, pastikan perangkat Anda telah terpasang:
    Buka **Terminal** Laragon, lalu pindah ke direktori `www` dan lakukan clone repository SPPku:
    ```bash
    cd C:\laragon\www
-   git clone https://github.com/bllych/PL-SPPku.git sppku
+   git clone [https://github.com/bllych/PL-SPPku.git](https://github.com/bllych/PL-SPPku.git) sppku
    cd sppku
-   
+   ```
+
 3. **Install Dependencies Project**
-   Pastikan koneksi internet aktif, lalu jalankan perintah Composer untuk memasang pustaka/dependensi yang dibutuhkan project:
+   Pastikan koneksi internet aktif, lalu jalankan perintah Composer dan NPM untuk memasang pustaka/dependensi serta aset frontend yang dibutuhkan project:
    ```bash
    composer install
+   npm install
+   npm run build
    ```
 
 4. **Konfigurasi Environment (`.env`)**
+   Salin file `.env.example` menjadi `.env`:
+   ```bash
+   cp .env.example .env
+   ```
    Buka folder project di Visual Studio Code menggunakan perintah `code .` di terminal. Buka file `.env` kemudian, atur konfigurasi database MySQL Laragon seperti berikut:
    ```env
    APP_URL=[http://127.0.0.1:8000](http://127.0.0.1:8000)
@@ -135,10 +143,11 @@ Sebelum memulai, pastikan perangkat Anda telah terpasang:
    DB_PASSWORD=
    ```
 
-5. **Generate App Key & Migrasi Database**
-   Jalankan perintah pembuatan kunci aplikasi dan migrasi database (beserta data awal/seeder):
+5. **Generate App Key, Storage Link & Migrasi Database**
+   Jalankan perintah pembuatan kunci aplikasi, penghubung penyimpanan bukti pembayaran (`storage:link`), dan migrasi database (beserta data awal/seeder):
    ```bash
    php artisan key:generate
+   php artisan storage:link
    php artisan migrate --seed
    ```
    *Jika database `sppku` belum dibuat di MySQL, tekan `yes` saat terminal memberikan konfirmasi agar Laravel membuatkan database-nya secara otomatis.*
@@ -152,7 +161,6 @@ Sebelum memulai, pastikan perangkat Anda telah terpasang:
 
 7. **Akses Aplikasi**
    Buka browser Anda dan akses tautan `http://127.0.0.1:8000` atau `http://localhost:8000`. Tampilan utama SPPku siap digunakan!
-
 ---
 
 ## Panduan Penggunaan
