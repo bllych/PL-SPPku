@@ -342,7 +342,7 @@ class StudentController extends Controller
 
                 return $search === '' || Str::contains(Str::lower($monthLabel), Str::lower($search));
             })
-            ->map(function ($bill) use ($monthNames): array {
+            ->map(function ($bill) use ($monthNames, $student): array {
                 $transaction = $bill->transactions->first();
                 $billStatus = match ($bill->status) {
                     'paid' => 'Lunas',
@@ -358,6 +358,8 @@ class StudentController extends Controller
                 };
 
                 return [
+                    'id' => $bill->id,
+                    'student_id' => $student->id,
                     'month' => $monthNames[$bill->month] . ' ' . $bill->due_date->format('Y'),
                     'amount' => 'Rp ' . number_format((float) $bill->amount, 0, ',', '.'),
                     'due_date' => 'Jatuh tempo ' . $bill->due_date->format('d/m/Y'),
@@ -405,7 +407,40 @@ class StudentController extends Controller
 
         $notifications = collect();
 
-        // 1. Pengingat tagihan SPP (termasuk yang baru dikirim reminder oleh Admin)
+        // 1. Notifikasi hasil verifikasi Admin (ACC / Ditolak)
+        $reviewedTransactions = Transaction::query()
+            ->with('bill')
+            ->where('user_id', $request->user()->id)
+            ->whereIn('status', ['verified', 'rejected'])
+            ->latest('updated_at')
+            ->get();
+
+        foreach ($reviewedTransactions as $tx) {
+            if (!$tx->bill) {
+                continue;
+            }
+
+            $bulanLabel = $monthNames[$tx->bill->month] . ' ' . $tx->bill->due_date->format('Y');
+            $nominalLabel = 'Rp ' . number_format((float) $tx->amount, 0, ',', '.');
+            $isVerified = $tx->status === 'verified';
+            $adminNote = $tx->note ? " Catatan Admin: {$tx->note}" : '';
+
+            $notifications->push([
+                'icon' => $isVerified ? 'verified' : 'overdue',
+                'type' => $isVerified ? 'Pembayaran Diterima' : 'Pembayaran Ditolak',
+                'title' => $isVerified
+                    ? "Pembayaran SPP {$bulanLabel} Telah Diverifikasi"
+                    : "Pembayaran SPP {$bulanLabel} Ditolak",
+                'message' => $isVerified
+                    ? "Pembayaran SPP bulan {$bulanLabel} sebesar {$nominalLabel} telah diterima dan diverifikasi oleh Admin. Status tagihan kini Lunas.{$adminNote}"
+                    : "Pengajuan pembayaran SPP bulan {$bulanLabel} sebesar {$nominalLabel} ditolak oleh Admin.{$adminNote}",
+                'time' => ($tx->updated_at ?? $tx->transaction_date)->diffForHumans(),
+                'read' => false,
+                'sort_at' => $tx->updated_at ?? $tx->transaction_date,
+            ]);
+        }
+
+        // 2. Pengingat tagihan SPP (termasuk yang baru dikirim reminder oleh Admin)
         $unpaidBills = $student->bills()
             ->where('school_year', $student->school_year)
             ->where(function ($q) {
@@ -430,10 +465,14 @@ class StudentController extends Controller
                 'message' => "Tagihan SPP bulan {$bulanLabel} sebesar {$nominalLabel} (jatuh tempo {$bill->due_date->format('d/m/Y')}) belum dilunasi. Segera lakukan pembayaran.",
                 'time' => ($bill->updated_at ?? $bill->due_date)->diffForHumans(),
                 'read' => false,
+                'sort_at' => $bill->updated_at ?? $bill->due_date,
             ]);
         }
 
-        $notifications = $notifications->all();
+        $notifications = $notifications
+            ->sortByDesc('sort_at')
+            ->values()
+            ->all();
 
         return view('student.notification-view', compact('title', 'student', 'notifications'));
     }

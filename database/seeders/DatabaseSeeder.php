@@ -23,67 +23,92 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $studentsData = [
-            'Alfredy Rudi',
-            'Alice Holly Kristy',
-            'Amos Mikhael',
-            'Arianto Widodo Putro',
-            'Aricks Wijaya',
-            'Arthur Sebastian Felix',
-            'Audrey Evelyn',
-            'Axelle Questine F. T.',
-            'Billy',
-            'Britania Fisichella',
-            'Charles',
-            'Daniel Riady',
-            'David Aditya Wijaya',
-            'Davin Aurelio Yu',
-            'Eduardo Gunawan',
-            'Edward Cornelius',
-            'Elvan Emmanuel Firdellia',
-            'Enrico Samura',
-            'Ericxander',
-            'Ethan Francis',
-            'Gevin Lionel',
-            'Gracia Queen Anastacia',
-            'Juan Felix Kantoro',
-            'Justin Geraldo',
-            'Louis Chai',
-            'Michael Robert Yandi',
-            'Nicholas Richie Rainhart',
-            'Nichole Angelly',
-            'Ryo Marvel',
-            'Silvio Christian Lim',
-            'Vido Faresky',
-            'Vinno Alvian Chow',
-            'Vincent William',
-            'Virgilio Lawrence',
-            'Yansen',
+        $grade12Students = [
+            ['Alfredy Rudi', '12 TKJ 1'],
+            ['Alice Holly Kristy', '12 TKJ 1'],
+            ['Amos Mikhael', '12 TKJ 2'],
+            ['Arianto Widodo Putro', '12 TKJ 2'],
+            ['Aricks Wijaya', '12 TKJ 2'],
+            ['Arthur Sebastian Felix', '12 BiD'],
+            ['Audrey Evelyn', '12 TKJ 3'],
+            ['Axelle Questine F. T.', '12 TKJ 2'],
+            ['Billy', '12 BiD'],
+            ['Britania Fisichella', '12 TKJ 2'],
+            ['Charles', '12 AKL'],
+            ['Daniel Riady', '12 TKJ 3'],
+            ['David Aditya Wijaya', '12 TKJ 3'],
+            ['Davin Aurelio Yu', '12 AKL'],
+            ['Eduardo Gunawan', '12 TKJ 1'],
+            ['Edward Cornelius', '12 TKJ 3'],
+            ['Elvan Emmanuel Firdellia', '12 TKJ 1'],
+            ['Enrico Samura', '12 TKJ 2'],
+            ['Ericxander', '12 BiD'],
+            ['Ethan Francis', '12 BiD'],
+            ['Gevin Lionel', '12 TKJ 3'],
+            ['Gracia Queen Anastacia', '12 AKL'],
+            ['Juan Felix Kantoro', '12 AKL'],
+            ['Justin Geraldo', '12 TKJ 3'],
+            ['Louis Chai', '12 BiD'],
+            ['Michael Robert Yandi', '12 TKJ 3'],
+            ['Nicholas Richie Rainhart', '12 TKJ 1'],
+            ['Nichole Angelly', '12 BiD'],
+            ['Ryo Marvel', '12 TKJ 2'],
+            ['Silvio Christian Lim', '12 BiD'],
+            ['Vido Faresky', '12 AKL'],
+            ['Vinno Alvian Chow', '12 AKL'],
+            ['Vincent William', '12 TKJ 1'],
+            ['Virgilio Lawrence', '12 AKL'],
+            ['Yansen', '12 TKJ 1'],
         ];
 
-        $classAssignments = [
-            '12 TKJ 1', '12 TKJ 1', '12 TKJ 2', '12 TKJ 2', '12 TKJ 2',
-            '12 BiD', '12 TKJ 3', '12 TKJ 2', '12 BiD', '12 TKJ 2',
-            '12 AKL', '12 TKJ 3', '12 TKJ 3', '12 AKL', '12 TKJ 1',
-            '12 TKJ 3', '12 TKJ 1', '12 TKJ 2', '12 BiD', '12 BiD',
-            '12 TKJ 3', '12 AKL', '12 AKL', '12 TKJ 3', '12 BiD',
-            '12 TKJ 3', '12 TKJ 1', '12 BiD', '12 TKJ 2', '12 BiD',
-            '12 AKL', '12 AKL', '12 TKJ 1', '12 AKL', '12 TKJ 1',
+        $grade11Students = [
+            ['Adrian Pratama', '11 TKJ 1'],
+            ['Beatrice Natalia', '11 TKJ 1'],
+            ['Calvin Wijaya', '11 TKJ 2'],
+            ['Clarissa Angelica', '11 TKJ 2'],
+            ['Darren Alexander', '11 TKJ 3'],
+            ['Felicia Tan', '11 AKL'],
+            ['Gabriel Christian', '11 AKL'],
+            ['Hanna Putri', '11 AKL'],
+            ['Ivan Kurniawan', '11 BiD'],
+            ['Jessica Lim', '11 BiD'],
+            ['Kevin Sebastian', '11 TKJ 1'],
+            ['Laura Anastasia', '11 TKJ 2'],
+            ['Matthew Gunawan', '11 TKJ 3'],
+            ['Natasha Evelyn', '11 AKL'],
+            ['Owen Hartono', '11 BiD'],
+            ['Patricia Aurelia', '11 TKJ 1'],
+            ['Rafael Susanto', '11 TKJ 2'],
+            ['Stephanie Chandra', '11 AKL'],
+            ['Timothy Halim', '11 BiD'],
+            ['Valencia Gozali', '11 TKJ 3'],
         ];
 
-        // Menentukan bulan mulai menunggak per siswa (7=Jul, 8=Agu, 9=Sep, 10=Okt, 11=Nov).
-        // Semua bulan sebelum bulan tunggakan pertama otomatis berstatus paid (lunas kronologis).
-        // Siswa yang tidak masuk daftar ini berarti lunas penuh dari Juli s/d November.
-        $firstUnpaidMonthByStudent = [
-            4 => 7, 17 => 7, 21 => 7, 26 => 7, 27 => 7,                         // Menunggak sejak Juli
-            0 => 8, 12 => 8, 14 => 8, 19 => 8, 30 => 8,                         // Lunas Jul, menunggak sejak Agustus
-            5 => 9, 6 => 9, 7 => 9, 16 => 9, 20 => 9, 22 => 9, 28 => 9,         // Lunas Jul-Agu, menunggak sejak September
-            2 => 10, 10 => 10, 29 => 10,                                        // Lunas Jul-Sep, menunggak sejak Oktober
-            9 => 11, 11 => 11, 15 => 11, 23 => 11, 24 => 11, 25 => 11, 34 => 11, // Lunas Jul-Okt, belum bayar November
+        $grade10Students = [
+            ['Alden Wijaya', '10 TKJ 1'],
+            ['Bianca Florencia', '10 TKJ 1'],
+            ['Christian Saputra', '10 TKJ 2'],
+            ['Devin Tantono', '10 TKJ 2'],
+            ['Eleanor Grace', '10 TKJ 3'],
+            ['Fabian Nugroho', '10 AKL'],
+            ['Giselle Angeline', '10 AKL'],
+            ['Hendrik Setiawan', '10 AKL'],
+            ['Irene Kusuma', '10 BiD'],
+            ['Jason Lie', '10 BiD'],
+            ['Keiko Santoso', '10 TKJ 1'],
+            ['Leonard Chandra', '10 TKJ 2'],
+            ['Michelle Tjandra', '10 TKJ 3'],
+            ['Nathaniel Ong', '10 AKL'],
+            ['Olivia Salim', '10 BiD'],
+            ['Patrick Winata', '10 TKJ 1'],
+            ['Queenie Tanzil', '10 TKJ 2'],
+            ['Raymond Surya', '10 AKL'],
+            ['Sharon Widjaja', '10 BiD'],
+            ['Tristan Darmawan', '10 TKJ 3'],
         ];
 
-        $pendingNovemberIndexes = [6, 9, 11, 15, 21, 25];
-        $rejectedNovemberIndexes = [16, 24];
+        $allStudents = array_merge($grade12Students, $grade11Students, $grade10Students);
+
         $paymentMethods = ['BCA Virtual Account', 'Transfer Bank', 'Tunai Tata Usaha'];
         $seededTransactionNotes = [
             'Pembayaran terverifikasi',
@@ -91,11 +116,14 @@ class DatabaseSeeder extends Seeder
             'Transaksi ditolak',
         ];
 
-        foreach ($studentsData as $index => $studentName) {
-            $class = $classAssignments[$index];
+        foreach ($allStudents as $index => [$studentName, $class]) {
             $nisn = sprintf('005%07d', ($index + 1) * 197351 % 10000000);
             $nis  = sprintf('2%05d', ($index + 1) * 2791 % 100000);
-            $slug = Str::slug($studentName, '.');
+
+            $firstName = Str::slug(Str::before(trim($studentName), ' '));
+            $sequence  = str_pad((string) ($index + 1), 3, '0', STR_PAD_LEFT);
+            $email     = "{$firstName}.{$sequence}@ski.sch.id";
+
             $major = match (true) {
                 str_contains($class, 'TKJ') => 'Teknik Komputer dan Jaringan',
                 str_contains($class, 'AKL') => 'Akuntansi dan Keuangan Lembaga',
@@ -104,7 +132,7 @@ class DatabaseSeeder extends Seeder
             };
 
             $user = User::updateOrCreate(
-                ['email' => $slug.'@ski.sch.id'],
+                ['email' => $email],
                 [
                     'name' => $studentName,
                     'password' => Hash::make('password'),
@@ -123,7 +151,20 @@ class DatabaseSeeder extends Seeder
                 ]
             );
 
-            $bills = $this->createAcademicYearBills($student, $index, $firstUnpaidMonthByStudent);
+            // Variasi bulan mulai menunggak per siswa (7=Jul .. 12=Des / lunas s.d. Nov)
+            $firstUnpaidMonth = match ($index % 6) {
+                0 => 12, // Lunas penuh Jul - Nov
+                1 => 11, // Lunas Jul - Okt, menunggak Nov
+                2 => 10, // Lunas Jul - Sep, menunggak Okt - Nov
+                3 => 9,  // Lunas Jul - Agu, menunggak Sep - Nov
+                4 => 8,  // Lunas Jul, menunggak Agu - Nov
+                default => 7, // Menunggak sejak Jul
+            };
+
+            $isPendingNovember = $firstUnpaidMonth <= 11 && ($index % 5 === 1);
+            $isRejectedNovember = $firstUnpaidMonth <= 11 && ($index % 9 === 4);
+
+            $bills = $this->createAcademicYearBills($student, $firstUnpaidMonth);
             $billIds = array_map(static fn (Bill $bill): int => $bill->id, $bills);
 
             Transaction::query()
@@ -134,8 +175,8 @@ class DatabaseSeeder extends Seeder
             foreach ($bills as $month => $bill) {
                 $transactionStatus = match (true) {
                     $bill->status === 'paid' => 'verified',
-                    $month === 11 && in_array($index, $pendingNovemberIndexes, true) => 'pending',
-                    $month === 11 && in_array($index, $rejectedNovemberIndexes, true) => 'rejected',
+                    $month === 11 && $isPendingNovember => 'pending',
+                    $month === 11 && $isRejectedNovember => 'rejected',
                     default => null,
                 };
 
@@ -152,11 +193,7 @@ class DatabaseSeeder extends Seeder
                 }
 
                 $transactionDate->setTime(9 + ($index % 8), ($index * 11 + $month) % 60);
-                $methodIndex = match ($transactionStatus) {
-                    'pending' => array_search($index, $pendingNovemberIndexes, true) % count($paymentMethods),
-                    'rejected' => $index % count($paymentMethods),
-                    default => ($index + $month) % count($paymentMethods),
-                };
+                $methodIndex = ($index + $month) % count($paymentMethods);
 
                 Transaction::updateOrCreate(
                     ['bill_id' => $bill->id],
@@ -182,10 +219,9 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * @param  array<int, int>  $firstUnpaidMonthByStudent
      * @return array<int, Bill>
      */
-    private function createAcademicYearBills(Student $student, int $studentIndex, array $firstUnpaidMonthByStudent): array
+    private function createAcademicYearBills(Student $student, int $firstUnpaidMonth): array
     {
         $schoolYear = '2026/2027';
         $billingPeriods = [];
@@ -204,14 +240,11 @@ class DatabaseSeeder extends Seeder
             ];
         }
 
-        // Default: lunas sampai November (mulai unpaid di bulan 12 / Desember)
-        $firstUnpaidMonth = $firstUnpaidMonthByStudent[$studentIndex] ?? 12;
         $bills = [];
 
         foreach ($billingPeriods as $period) {
             $month = $period['month'];
 
-            // Bulan 7..11: lunas jika < $firstUnpaidMonth. Bulan 12 & 1..6 (Genap): selalu unpaid.
             if ($month >= 7 && $month <= 11) {
                 $status = $month < $firstUnpaidMonth ? 'paid' : 'unpaid';
             } else {
