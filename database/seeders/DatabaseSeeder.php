@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // Daftar siswa Kelas 12 (33 siswa)
         $grade12Students = [
             ['Alfredy Rudi', '12 TKJ 1'],
             ['Alice Holly Kristy', '12 TKJ 1'],
@@ -32,8 +33,6 @@ class DatabaseSeeder extends Seeder
             ['Arthur Sebastian Felix', '12 BiD'],
             ['Audrey Evelyn', '12 TKJ 3'],
             ['Axelle Questine F. T.', '12 TKJ 2'],
-            ['Billy', '12 BiD'],
-            ['Britania Fisichella', '12 TKJ 2'],
             ['Charles', '12 AKL'],
             ['Daniel Riady', '12 TKJ 3'],
             ['David Aditya Wijaya', '12 TKJ 3'],
@@ -61,7 +60,9 @@ class DatabaseSeeder extends Seeder
             ['Yansen', '12 TKJ 1'],
         ];
 
+        // Daftar siswa Kelas 11 (21 siswa)
         $grade11Students = [
+            ['Britania Fisichella', '11 TKJ 2'],
             ['Adrian Pratama', '11 TKJ 1'],
             ['Beatrice Natalia', '11 TKJ 1'],
             ['Calvin Wijaya', '11 TKJ 2'],
@@ -84,7 +85,9 @@ class DatabaseSeeder extends Seeder
             ['Valencia Gozali', '11 TKJ 3'],
         ];
 
+        // Daftar siswa Kelas 10 (21 siswa)
         $grade10Students = [
+            ['Billy', '10 BiD'],
             ['Alden Wijaya', '10 TKJ 1'],
             ['Bianca Florencia', '10 TKJ 1'],
             ['Christian Saputra', '10 TKJ 2'],
@@ -115,14 +118,21 @@ class DatabaseSeeder extends Seeder
             'Menunggu verifikasi admin',
             'Transaksi ditolak',
         ];
+        $usedEmails = [];
 
         foreach ($allStudents as $index => [$studentName, $class]) {
             $nisn = sprintf('005%07d', ($index + 1) * 197351 % 10000000);
             $nis  = sprintf('2%05d', ($index + 1) * 2791 % 100000);
 
             $firstName = Str::slug(Str::before(trim($studentName), ' '));
-            $sequence  = str_pad((string) ($index + 1), 3, '0', STR_PAD_LEFT);
-            $email     = "{$firstName}.{$sequence}@ski.sch.id";
+            $code = ($index % 5) + 1;
+            $email = sprintf('%s.%03d@ski.sch.id', $firstName, $code);
+
+            while (isset($usedEmails[$email])) {
+                $code = ($code % 5) + 1;
+                $email = sprintf('%s.%03d@ski.sch.id', $firstName, $code);
+            }
+            $usedEmails[$email] = true;
 
             $major = match (true) {
                 str_contains($class, 'TKJ') => 'Teknik Komputer dan Jaringan',
